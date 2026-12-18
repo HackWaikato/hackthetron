@@ -7,6 +7,20 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Hack The Tron</title>
+		<meta name="description" content="Hack The Tron is Hamilton's first student hackathon, for 50+ teens on the 27th of February"/>
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Hack The Tron">
+		<meta property="og:description" content="Hack The Tron is Hamilton's first student hackathon, for 50+ teens on the 27th of February"/>
+		<meta name="twitter:card" content="summary_large_image">
+		{
+			import.meta.env.PROD && (
+				<script
+					defer
+					src="https://stats.logabe.net/script.js"
+					data-website-id="2a594aee-8249-4d1d-9662-fb6d87167133"
+				/>
+			)
+		}
 	</head>
 	<body>
 		<slot />
