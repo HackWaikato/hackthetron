@@ -1,11 +1,65 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import Sponsors from '../components/Sponsors.astro';
+import Signup from '../components/Signup.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import QuestionCard from '../components/QuestionCard.astro';
+import logo from '../assets/images/logo.png'
+import Image from 'astro/components/Image.astro';
 ---
 
 <Layout>
-	<Welcome />
+	<header>
+		<a href="https://hackwaikato.org" target="_blank">HackWaikato presents</a>
+		<h1><Image width={500} src={logo} alt="Hack The Tron" loading="eager" layout='constrained' id="logo"/></h1>
+		<div>Hamilton's first high-school hackathon</div>
+		<div>24hrs ・ February 27/28 ・ Teens 13-18</div>
+		<Signup/>
+	</header>
+	<hr>
+	<p><strong>This February,</strong> join us in closing off summer with 24 hours of creating, learning, and fun as part of Hamilton's first-ever highschool hackathon.</p>
+	<p>A hackathon is a 24-hour invention challenge where you and a team of friends compete to build the coolest project. This can be anything from a game to a hardware invention, or something new entirely! Whether you're a beginner or experienced maker - we'll have workshops, resources and mentors throughout the 24 hours to help you with your project.</p>
+	<h2>How it works</h2>
+	<ol>
+		<li>Sign up</li>
+		<li>Meet friends and form a team</li>
+		<li>Learn from workshops, enjoy free food and merch!</li>
+		<li>Build and ship a project!</li>
+	</ol>
+	<hr>
+	<Sponsors />
+	<hr>
+	<h2>FAQs</h2>
+	<div class="faq">
+		<QuestionCard title="Who can come?">
+			Hack The Tron is open to any high-school student in New Zealand (ages 13-18). No prior experience required - just bring your enthusiasm and willingness to learn.
+		</QuestionCard>
+		<QuestionCard title="I'm a beginner, can I come?">
+			Hack yeah! Total beginners are welcome. You'll have workshops, mentors, and teammates to help you every step of the way. Artists, designers, and storytellers fit right in too.
+		</QuestionCard>
+		<QuestionCard title="Is this free?">
+			Yes, attending is completely free - food, workshops, and swag are all included thanks to our sponsors.
+		</QuestionCard>
+		<QuestionCard title="What should I bring?">
+			Just bring yourself, a laptop, charger, and any personal items you need (this is an overnight event - sleeping bag + pillow reccommended). We provide food, drinks, and everything else!
+		</QuestionCard>
+	</div>
 </Layout>
+
+<style>
+	header {
+		text-align: center;
+		font-size: 20px;
+		font-weight: bold;
+	}
+
+	.faq {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 1em;
+	}
+
+    :global(#logo) {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
